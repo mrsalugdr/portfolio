@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammed Salman — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F6F6F1;
+      --lime: #C4E538;
+      --ink: #121212;
+      --lilac: #9B7BFF;
+      --white: #FFFFFF;
+      --muted: #4A4A45;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--paper);
+      color: var(--ink);
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* Top Bar */
+    .topbar {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 20px 10px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border: 2px solid var(--ink);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      cursor: pointer;
+    }
+
+    .pill-white {
+      background: var(--white);
+      color: var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .pill-lime {
+      background: var(--lime);
+      color: var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .pill-dark {
+      background: var(--ink);
+      color: var(--white);
+      box-shadow: 3px 3px 0 var(--lilac);
+    }
+
+    .pill:hover {
+      transform: translate(-1px, -1px);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 20px 20px 64px;
+      text-align: center;
+    }
+
+    .star-sticker {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+      z-index: 1;
+    }
+
+    .star-top-right {
+      top: 10px;
+      right: 16px;
+      width: 54px;
+      height: 54px;
+      opacity: 0.9;
+    }
+
+    .star-bottom-left {
+      bottom: 24px;
+      left: 16px;
+      width: 46px;
+      height: 46px;
+      opacity: 0.85;
+    }
+
+    .portfolio-title {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(3.1rem, 11vw, 7.2rem);
+      line-height: 0.9;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin: 12px auto 24px;
+      position: relative;
+      z-index: 2;
+      user-select: none;
+    }
+
+    .portfolio-title span {
+      display: inline-block;
+    }
+
+    .t1 { transform: rotate(-6deg) translateY(4px); }
+    .t2 { transform: rotate(5deg) translateY(10px); }
+    .t3 { transform: rotate(-4deg) translateY(-4px); }
+    .t4 { transform: rotate(6deg) translateY(-8px); }
+    .t5 { transform: rotate(-5deg) translateY(4px); }
+    .t6 { transform: rotate(4deg) translateY(8px); }
+    .t7 { transform: rotate(-4deg) translateY(-2px); }
+    .t8 { transform: rotate(5deg) translateY(4px); }
+    .t9 { transform: rotate(-3deg) translateY(8px); }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 24px;
+      max-width: 920px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-left {
+      text-align: left;
+    }
+
+    .hero-name {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.25rem, 2.6vw, 1.7rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+    }
+
+    .hero-role {
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .hero-avatar-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-avatar {
+      width: 200px;
+      height: 200px;
+      max-width: 100%;
+    }
+
+    .hero-right {
+      text-align: right;
+    }
+
+    .hero-services {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    /* Torn Paper Divider */
+    .torn-top, .torn-bottom {
+      width: 100%;
+      overflow: hidden;
+      line-height: 0;
+    }
+
+    .torn-top svg, .torn-bottom svg {
+      display: block;
+      width: 100%;
+      height: 28px;
+    }
+
+    /* Lime Hello Section */
+    .lime-section {
+      background: var(--lime);
+      position: relative;
+      padding: 40px 20px 56px;
+    }
+
+    .lime-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hello-top {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 36px;
+      align-items: center;
+      margin-bottom: 36px;
+      padding-bottom: 32px;
+      border-bottom: 2px solid rgba(18, 18, 18, 0.18);
+    }
+
+    .id-card-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .id-card {
+      background: #161A23;
+      color: var(--white);
+      width: 185px;
+      padding: 20px 16px;
+      border-radius: 18px;
+      border: 3px solid var(--ink);
+      box-shadow: 6px 6px 0 rgba(18, 18, 18, 0.2);
+      transform: rotate(-5deg);
+      text-align: center;
+    }
+
+    .id-clip {
+      width: 38px;
+      height: 8px;
+      background: var(--lime);
+      border-radius: 99px;
+      margin: 0 auto 14px;
+    }
+
+    .id-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--white);
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 2px solid var(--lime);
+    }
+
+    .id-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      font-weight: 800;
+    }
+
+    .id-sub {
+      font-size: 0.72rem;
+      color: var(--lime);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+
+    .id-bar {
+      height: 6px;
+      width: 60%;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 99px;
+      margin: 14px auto 0;
+    }
+
+    .hello-heading {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.1rem, 5vw, 3rem);
+      color: var(--lilac);
+      -webkit-text-stroke: 1.5px var(--ink);
+      text-shadow: 3px 3px 0 var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .hello-text {
+      font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    .script-name {
+      font-family: 'Caveat', cursive;
+      font-size: 1.65em;
+      font-weight: 700;
+      line-height: 1;
+      padding: 0 4px;
+    }
+
+    /* Info Columns inside Lime */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .info-block h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem;
+      color: var(--lilac);
+      -webkit-text-stroke: 1px var(--ink);
+      text-shadow: 2px 2px 0 var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .clean-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.95rem;
+      word-break: break-word;
+    }
+
+    .contact-icon {
+      width: 32px;
+      height: 32px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .contact-icon.light {
+      background: var(--white);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+    }
+
+    /* Tools Badges (Fixed for Mobile) */
+    .tools-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(56px, 1fr));
+      gap: 10px;
+      max-width: 280px;
+    }
+
+    .tool-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tool-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      border: 2.5px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .tb-dark { background: var(--ink); color: var(--lime); }
+    .tb-lilac { background: var(--lilac); color: var(--ink); }
+    .tb-white { background: var(--white); color: var(--ink); }
+
+    .tool-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    /* Services Section */
+    .services-section {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 64px 20px 80px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--lime);
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 4.5vw, 2.7rem);
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border: 2.5px solid var(--ink);
+      border-radius: 22px;
+      padding: 26px 22px;
+      box-shadow: 6px 6px 0 var(--ink);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .service-card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+
+    .card-illu {
+      height: 110px;
+      background: var(--paper);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .card-num {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--lilac);
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .card-desc {
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      line-height: 1.55;
+    }
+
+    .card-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      background: var(--lime);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 3px 3px 0 var(--ink);
+      transition: transform 0.12s ease;
+    }
+
+    .card-btn:hover {
+      transform: translate(-1px, -1px);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 2px solid var(--ink);
+      padding: 28px 20px;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 18, 18, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--paper);
+      border: 3px solid var(--ink);
+      border-radius: 22px;
+      box-shadow: 8px 8px 0 var(--ink);
+      width: 100%;
+      max-width: 460px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 24px 22px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid var(--ink);
+      background: var(--white);
+      font-weight: 800;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .modal-tag {
+      display: inline-block;
+      background: var(--lime);
+      border: 1.5px solid var(--ink);
+      border-radius: 99px;
+      padding: 4px 12px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .modal-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      padding-right: 34px;
+    }
+
+    .modal-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      background: var(--white);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      box-shadow: 3px 3px 0 var(--lilac);
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 13px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      background: var(--ink);
+      color: var(--lime);
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 11px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      background: var(--white);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: none;
+    }
+
+    .status-msg.success {
+      display: block;
+      background: var(--lime);
+      border: 2px solid var(--ink);
+      color: var(--ink);
+    }
+
+    .status-msg.error {
+      display: block;
+      background: #FFE5E5;
+      border: 2px solid #C62828;
+      color: #8E0000;
+    }
+
+    /* Mobile Responsive Rules */
+    @media (max-width: 860px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .hero-left, .hero-right {
+        text-align: center;
+      }
+
+      .hello-top {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 24px;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .star-top-right {
+        width: 40px;
+        height: 40px;
+        top: 0;
+        right: 10px;
+      }
+
+      .star-bottom-left {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="pill pill-white">Remote &bull; Worldwide</div>
+    <div class="topbar-actions">
+      <a class="pill pill-lime" href="mailto:ckmuhsalman@gmail.com">Direct Email &#9993;</a>
+      <a class="pill pill-dark" href="#hire">Hire Me &darr;</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <svg class="star-sticker star-top-right" viewBox="0 0 100 100" fill="none">
+      <path d="M50 5L58 36L88 22L68 48L95 62L63 64L70 94L47 72L24 92L35 63L5 55L35 45L18 18L44 35L50 5Z" fill="#9B7BFF"/>
+    </svg>
+
+    <h1 class="portfolio-title" aria-label="PORTFOLIO">
+      <span class="t1">P</span><span class="t2">O</span><span class="t3">R</span><span class="t4">T</span><br>
+      <span class="t5">F</span><span class="t6">O</span><span class="t7">L</span><span class="t8">I</span><span class="t9">O</span>
+    </h1>
+
+    <div class="hero-grid">
+      <div class="hero-left">
+        <div class="hero-name">Muhammed Salman</div>
+        <div class="hero-role">Creative Builder &amp; Educator</div>
+      </div>
+
+      <div class="hero-avatar-wrap">
+        <!-- Minimal Illustrated Portrait -->
+        <svg class="hero-avatar" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M36 74L40 84L50 88L40 92L36 102L32 92L22 88L32 84L36 74Z" fill="#9B7BFF" stroke="#121212" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="186" cy="86" r="7" fill="#C4E538" stroke="#121212" stroke-width="3"/>
+          <path d="M46 210C48 164 72 148 110 148C148 148 172 164 174 210H46Z" fill="#1F2B3D" stroke="#121212" stroke-width="4"/>
+          <path d="M90 148L110 184L130 148H90Z" fill="#FFFFFF" stroke="#121212" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M84 150L106 196H114L136 150" stroke="#C4E538" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="102" y="194" width="16" height="14" rx="3" fill="#9B7BFF" stroke="#121212" stroke-width="3"/>
+          <rect x="96" y="128" width="28" height="24" rx="8" fill="#E3A882" stroke="#121212" stroke-width="4"/>
+          <circle cx="67" cy="96" r="10" fill="#E3A882" stroke="#121212" stroke-width="4"/>
+          <circle cx="153" cy="96" r="10" fill="#E3A882" stroke="#121212" stroke-width="4"/>
+          <rect x="70" y="48" width="80" height="90" rx="36" fill="#E3A882" stroke="#121212" stroke-width="4"/>
+          <path d="M68 84C68 54 84 42 110 42C136 42 152 54 152 84C144 70 130 66 110 66C90 66 76 70 68 84Z" fill="#181818" stroke="#121212" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M71 102C71 126 88 140 110 140C132 140 149 126 149 102C143 114 132 118 110 118C88 118 77 114 71 102Z" fill="#181818" stroke="#121212" stroke-width="3.5"/>
+          <circle cx="94" cy="92" r="4" fill="#121212"/>
+          <circle cx="126" cy="92" r="4" fill="#121212"/>
+          <path d="M86 82C90 79 96 79 100 81" stroke="#121212" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M120 81C124 79 130 79 134 82" stroke="#121212" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M110 92V104C110 106 108 107 106 107" stroke="#121212" stroke-width="3" stroke-linecap="round"/>
+          <path d="M99 122C104 127 116 127 121 122" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+
+      <div class="hero-right">
+        <ul class="hero-services">
+          <li>Web Design</li>
+          <li>Data &amp; Trackers</li>
+          <li>Online Tutoring</li>
+          <li>Cybersecurity Learner</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Torn Top Edge -->
+  <div class="torn-top">
+    <svg viewBox="0 0 1200 32" preserveAspectRatio="none">
+      <path d="M0,32 L0,16 L30,24 L60,10 L90,22 L120,8 L150,24 L180,12 L210,22 L240,10 L270,24 L300,12 L330,22 L360,8 L390,24 L420,12 L450,22 L480,10 L510,24 L540,12 L570,22 L600,8 L630,24 L660,12 L690,22 L720,10 L750,24 L780,12 L810,22 L840,8 L870,24 L900,12 L930,22 L960,10 L990,24 L1020,12 L1050,22 L1080,8 L1110,24 L1140,12 L1170,22 L1200,10 L1200,32 Z" fill="#C4E538"/>
+    </svg>
+  </div>
+
+  <!-- Lime Hello Section -->
+  <section class="lime-section">
+    <div class="lime-container">
+      <div class="hello-top">
+        <div class="id-card-wrap">
+          <div class="id-card">
+            <div class="id-clip"></div>
+            <div class="id-circle">
+              <svg width="56" height="56" viewBox="0 0 100 100" fill="none">
+                <circle cx="50" cy="38" r="18" fill="#E3A882" stroke="#121212" stroke-width="4"/>
+                <path d="M22 86C24 66 36 58 50 58C64 58 76 66 78 86H22Z" fill="#1F2B3D" stroke="#121212" stroke-width="4"/>
+              </svg>
+            </div>
+            <div class="id-name">M. SALMAN</div>
+            <div class="id-sub">REMOTE CREATOR</div>
+            <div class="id-bar"></div>
+          </div>
+        </div>
+
+        <div>
+          <h2 class="hello-heading">Hello!</h2>
+          <p class="hello-text">
+            Hi, my name is <span class="script-name">Muhammed Salman</span>. I build fast modern websites, organize business data with smart sheets, and teach school subjects online up to Plus Two.
+          </p>
+        </div>
+      </div>
+
+      <div class="info-grid">
+        <div class="info-block">
+          <h3>What I Do</h3>
+          <ul class="clean-list">
+            <li>&bull; AI Web Design</li>
+            <li>&bull; Smart Sheets &amp; Data</li>
+            <li>&bull; Online Tutoring (Up to +2)</li>
+            <li>&bull; Cybersecurity Learner</li>
+          </ul>
+        </div>
+
+        <div class="info-block">
+          <h3>Contact</h3>
+          <ul class="contact-list">
+            <li>
+              <a class="contact-link" href="mailto:ckmuhsalman@gmail.com">
+                <span class="contact-icon">&#9993;</span>
+                <span>ckmuhsalman@gmail.com</span>
+              </a>
+            </li>
+            <li>
+              <a class="contact-link" href="https://mail.google.com/mail/?view=cm&fs=1&to=ckmuhsalman@gmail.com" target="_blank" rel="noopener">
+                <span class="contact-icon light">G</span>
+                <span>Compose in Gmail &#8599;</span>
+              </a>
+            </li>
+            <li>
+              <span class="contact-link">
+                <span class="contact-icon">&#127760;</span>
+                <span>Remote &bull; Worldwide</span>
+              </span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="info-block">
+          <h3>Tools &amp; Languages</h3>
+          <div class="tools-row">
+            <div class="tool-item">
+              <div class="tool-badge tb-dark">AI</div>
+              <span class="tool-label">AI Tools</span>
+            </div>
+            <div class="tool-item">
+              <div class="tool-badge tb-lilac">WEB</div>
+              <span class="tool-label">Web Design</span>
+            </div>
+            <div class="tool-item">
+              <div class="tool-badge tb-white">XL</div>
+              <span class="tool-label">Sheets</span>
+            </div>
+            <div class="tool-item">
+              <div class="tool-badge tb-dark">EDU</div>
+              <span class="tool-label">Tutoring</span>
+            </div>
+          </div>
+          <p style="margin-top: 16px; font-weight: 700; font-size: 0.9rem;">
+            Languages: English &bull; Malayalam &bull; Tamil
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Torn Bottom Edge -->
+  <div class="torn-bottom">
+    <svg viewBox="0 0 1200 32" preserveAspectRatio="none">
+      <path d="M0,0 L1200,0 L1200,16 L1170,8 L1140,22 L1110,10 L1080,24 L1050,12 L1020,22 L990,8 L960,24 L930,12 L900,22 L870,10 L840,24 L810,12 L780,22 L750,8 L720,24 L690,12 L660,22 L630,10 L600,24 L570,12 L540,22 L510,8 L480,24 L450,12 L420,22 L390,10 L360,24 L330,12 L300,22 L270,8 L240,24 L210,12 L180,22 L150,10 L120,24 L90,12 L60,22 L30,8 L0,16 Z" fill="#C4E538"/>
+    </svg>
+  </div>
+
+  <!-- Services / Hire Section -->
+  <section class="services-section" id="hire">
+    <div class="section-header">
+      <span class="section-tag">Pick a Service</span>
+      <h2 class="section-title">Need something done? Let's work.</h2>
+      <p class="section-sub">Choose a card below, fill 3 quick details, and send directly to my inbox.</p>
+    </div>
+
+    <div class="cards-grid">
+      <!-- Card 1 -->
+      <div class="service-card">
+        <div>
+          <div class="card-illu">
+            <svg width="78" height="64" viewBox="0 0 90 70" fill="none">
+              <rect x="6" y="8" width="78" height="54" rx="8" fill="#FFFFFF" stroke="#121212" stroke-width="3.5"/>
+              <line x1="6" y1="22" x2="84" y2="22" stroke="#121212" stroke-width="3"/>
+              <circle cx="16" cy="15" r="2.5" fill="#121212"/>
+              <circle cx="25" cy="15" r="2.5" fill="#9B7BFF"/>
+              <rect x="16" y="31" width="26" height="20" rx="4" fill="#C4E538" stroke="#121212" stroke-width="2.5"/>
+              <line x1="50" y1="36" x2="74" y2="36" stroke="#121212" stroke-width="3.5" stroke-linecap="round"/>
+              <line x1="50" y1="46" x2="68" y2="46" stroke="#9B7BFF" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="card-num">01 / WEB</div>
+          <h3 class="card-title">Web Design</h3>
+          <p class="card-desc">Fast, clean, mobile-friendly websites and landing pages for businesses, events, and personal brands.</p>
+        </div>
+        <button class="card-btn" onclick="openModal('Web Design', 'What kind of website do you need? (e.g. Business site, Portfolio, Landing page)')">Get a Website &rarr;</button>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="service-card">
+        <div>
+          <div class="card-illu">
+            <svg width="78" height="64" viewBox="0 0 90 70" fill="none">
+              <rect x="10" y="10" width="70" height="50" rx="8" fill="#FFFFFF" stroke="#121212" stroke-width="3.5"/>
+              <rect x="22" y="34" width="10" height="18" rx="2" fill="#9B7BFF" stroke="#121212" stroke-width="2.5"/>
+              <rect x="40" y="24" width="10" height="28" rx="2" fill="#C4E538" stroke="#121212" stroke-width="2.5"/>
+              <rect x="58" y="18" width="10" height="34" rx="2" fill="#121212" stroke="#121212" stroke-width="2.5"/>
+            </svg>
+          </div>
+          <div class="card-num">02 / DATA</div>
+          <h3 class="card-title">Data &amp; Trackers</h3>
+          <p class="card-desc">Smart spreadsheets, dashboards, data cleanup, and project trackers that keep your work organized.</p>
+        </div>
+        <button class="card-btn" onclick="openModal('Data & Trackers', 'What data task do you need help with? (e.g. Sales tracker, Data cleanup, Dashboard)')">Hire for Data &rarr;</button>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="service-card">
+        <div>
+          <div class="card-illu">
+            <svg width="78" height="64" viewBox="0 0 90 70" fill="none">
+              <path d="M14 20C14 16 18 14 24 14H45V56H24C18 56 14 58 14 54V20Z" fill="#C4E538" stroke="#121212" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M76 20C76 16 72 14 66 14H45V56H66C72 56 76 58 76 54V20Z" fill="#FFFFFF" stroke="#121212" stroke-width="3.5" stroke-linejoin="round"/>
+              <line x1="53" y1="26" x2="67" y2="26" stroke="#121212" stroke-width="3" stroke-linecap="round"/>
+              <line x1="53" y1="36" x2="67" y2="36" stroke="#9B7BFF" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="card-num">03 / TUTORING</div>
+          <h3 class="card-title">Online Tutoring</h3>
+          <p class="card-desc">Clear, easy-to-follow online classes for school students up to Plus Two. Flexible weekend &amp; evening slots.</p>
+        </div>
+        <button class="card-btn" onclick="openModal('Online Tutoring', 'Which class & subjects are you looking for? (e.g. Class 10 Maths & Science)')">Book a Class &rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Muhammed Salman &bull; Built for fast, remote collaboration.
+  </footer>
+
+  <!-- Interactive Inquiry Modal -->
+  <div class="modal-backdrop" id="inquiryModal" onclick="closeOnBackdrop(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button>
+      <span class="modal-tag" id="modalTag">Service</span>
+      <h3 class="modal-title" id="modalTitle">Start a Project</h3>
+      <p class="modal-sub">Fill this quick form and it goes straight to my email.</p>
+
+      <form id="inquiryForm" onsubmit="submitForm(event)">
+        <input type="hidden" id="serviceField" name="Service" value="">
+
+        <div class="form-group">
+          <label for="clientName">Your Name</label>
+          <input type="text" id="clientName" name="Name" placeholder="e.g. Rahul" required />
+        </div>
+
+        <div class="form-group">
+          <label for="clientContact">Your Email or WhatsApp</label>
+          <input type="text" id="clientContact" name="Contact" placeholder="e.g. rahul@email.com or +91..." required />
+        </div>
+
+        <div class="form-group">
+          <label for="clientDetails" id="detailsLabel">Project Details</label>
+          <textarea id="clientDetails" name="Details" rows="3" placeholder="Tell me briefly what you need..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="clientBudget">Your Budget (Optional)</label>
+          <input type="text" id="clientBudget" name="Budget" placeholder="e.g. ₹15,000 or $200 (leave blank if unsure)" />
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn-submit" id="submitBtn">Send Directly to Inbox &rarr;</button>
+          <button type="button" class="btn-secondary" onclick="openMailApp()">Or Open in Mail App</button>
+        </div>
+
+        <div id="statusMsg" class="status-msg"></div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById('inquiryModal');
+    const modalTag = document.getElementById('modalTag');
+    const modalTitle = document.getElementById('modalTitle');
+    const serviceField = document.getElementById('serviceField');
+    const detailsLabel = document.getElementById('detailsLabel');
+    const statusMsg = document.getElementById('statusMsg');
+    const submitBtn = document.getElementById('submitBtn');
+    const form = document.getElementById('inquiryForm');
+
+    function openModal(service, promptText) {
+      modalTag.textContent = service;
+      modalTitle.textContent = 'Request: ' + service;
+      serviceField.value = service;
+      detailsLabel.textContent = promptText;
+      statusMsg.className = 'status-msg';
+      statusMsg.textContent = '';
+      modal.classList.add('open');
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+    }
+
+    function closeOnBackdrop(e) {
+      if (e.target === modal) closeModal();
+    }
+
+    async function submitForm(e) {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+      statusMsg.className = 'status-msg';
+
+      const data = {
+        Service: serviceField.value,
+        Name: document.getElementById('clientName').value.trim(),
+        Contact: document.getElementById('clientContact').value.trim(),
+        Details: document.getElementById('clientDetails').value.trim(),
+        Budget: document.getElementById('clientBudget').value.trim() || 'Not specified',
+        _subject: 'New Portfolio Inquiry: ' + serviceField.value
+      };
+
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/ckmuhsalman@gmail.com', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(data)
+        });
+
+        if (res.ok) {
+          statusMsg.textContent = 'Message sent! I will get back to you soon.';
+          statusMsg.className = 'status-msg success';
+          form.reset();
+        } else {
+          throw new Error('Failed');
+        }
+      } catch (err) {
+        statusMsg.textContent = 'Could not send directly. Tap "Or Open in Mail App" below to send right away.';
+        statusMsg.className = 'status-msg error';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Directly to Inbox →';
+      }
+    }
+
+    function openMailApp() {
+      const service = serviceField.value || 'Project Inquiry';
+      const name = document.getElementById('clientName').value.trim() || 'Client';
+      const contact = document.getElementById('clientContact').value.trim() || 'Not provided';
+      const details = document.getElementById('clientDetails').value.trim() || 'Hi Salman, I would like to discuss a project.';
+      const budget = document.getElementById('clientBudget').value.trim() || 'Not specified';
+
+      const subject = encodeURIComponent(`Portfolio Inquiry: ${service}`);
+      const body = encodeURIComponent(
+        `Hi Muhammed Salman,\n\nService: ${service}\nName: ${name}\nContact: ${contact}\nBudget: ${budget}\n\nDetails:\n${details}`
+      );
+      window.location.href = `mailto:ckmuhsalman@gmail.com?subject=${subject}&body=${body}`;
+    }
+  </script>
+</body>
+</html>
