@@ -1,0 +1,340 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MUHAMMED SALMAN — Portfolio</title>
+  <meta name="description" content="Portfolio of Muhammed Salman — Web Design, Data & Trackers, Online Tutoring, and Cybersecurity Learner. Remote Worldwide." />
+
+  <!-- Google Fonts: Syne (Bold Editorial Display), Plus Jakarta Sans (Clean Modern UI/Body), Caveat (Handwritten Accent) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F6F6F1',
+            limezine: '#C4E538',
+            ink: '#111111',
+            lilac: '#9B7BFF',
+          },
+          fontFamily: {
+            display: ['"Syne"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            script: ['"Caveat"', 'cursive'],
+          },
+          boxShadow: {
+            zine: '6px 6px 0px 0px #111111',
+            'zine-sm': '4px 4px 0px 0px #111111',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle crumpled paper & grain texture on off-white background */
+    body {
+      background-color: #F6F6F1;
+      color: #111111;
+      background-image:
+        radial-gradient(rgba(17, 17, 17, 0.04) 1px, transparent 0),
+        linear-gradient(125deg, rgba(255, 255, 255, 0.45) 0%, rgba(17, 17, 17, 0.02) 48%, rgba(255, 255, 255, 0.5) 100%);
+      background-size: 22px 22px, 100% 100%;
+    }
+
+    /* Staggered playful PORTFOLIO letters */
+    .zine-letter {
+      display: inline-block;
+      line-height: 0.85;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease;
+    }
+    .zine-letter:hover {
+      transform: scale(1.08) rotate(0deg) !important;
+      color: #9B7BFF;
+    }
+
+    /* Soft floating animation for decorative lilac asterisks */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(12deg); }
+    }
+    .float-asterisk {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+    .float-asterisk-delay {
+      animation: floatSlow 7.5s ease-in-out 1.2s infinite;
+    }
+
+    /* Modal entrance animation */
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.94) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .modal-pop {
+      animation: modalPop 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-limezine selection:text-ink overflow-x-hidden">
+
+  <!-- ==================== SECTION 1: HERO (OFF-WHITE PAPER + STAGGERED TITLE + ILLUSTRATED PORTRAIT) ==================== -->
+  <header class="relative pt-6 sm:pt-10 pb-0 overflow-hidden">
+    <!-- Decorative Lilac Asterisk Stickers -->
+    <svg class="float-asterisk absolute top-16 left-4 sm:left-12 w-12 h-12 sm:w-16 sm:h-16 text-lilac/90 blur-[1.2px] pointer-events-none" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+      <path d="M42 5h16v30l21-21 11 11-21 21h26v16H69l21 21-11 11-21-21v22H42V73L21 94 10 83l21-21H5V46h26L10 25l11-11 21 21V5z"/>
+    </svg>
+    <svg class="float-asterisk-delay absolute top-8 right-6 sm:right-16 w-10 h-10 sm:w-14 sm:h-14 text-lilac/80 blur-[1.5px] pointer-events-none" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+      <path d="M42 5h16v30l21-21 11 11-21 21h26v16H69l21 21-11 11-21-21v22H42V73L21 94 10 83l21-21H5V46h26L10 25l11-11 21 21V5z"/>
+    </svg>
+
+    <!-- Top Minimal Bar -->
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-3 mb-6 sm:mb-8 relative z-20">
+      <span class="font-bold text-xs sm:text-sm uppercase tracking-widest px-3.5 py-1.5 rounded-full border-2 border-ink bg-paper shadow-zine-sm">
+        Remote • Worldwide
+      </span>
+      <div class="flex items-center gap-2">
+        <a
+          href="mailto:ckmuhsalman@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20Muhammed%20Salman"
+          class="font-bold text-xs sm:text-sm uppercase tracking-wider px-4 py-2 rounded-full bg-limezine text-ink border-2 border-ink hover:bg-lilac transition-colors shadow-zine-sm"
+        >
+          Direct Email ✉
+        </a>
+        <a
+          href="#services"
+          class="font-bold text-xs sm:text-sm uppercase tracking-wider px-4 py-2 rounded-full bg-ink text-paper border-2 border-ink hover:bg-lilac hover:text-ink transition-colors shadow-zine-sm"
+        >
+          Hire Me ↓
+        </a>
+      </div>
+    </div>
+
+    <!-- Big Playful Staggered "PORTFOLIO" Typography -->
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
+      <h1 class="font-display font-extrabold text-center text-ink select-none tracking-tight text-[3.3rem] sm:text-[5.8rem] md:text-[7.5rem] leading-none" aria-label="PORTFOLIO">
+        <span class="zine-letter -rotate-6 translate-y-2">P</span>
+        <span class="zine-letter rotate-6 translate-y-4">O</span>
+        <span class="zine-letter -rotate-3 -translate-y-1">R</span>
+        <span class="zine-letter rotate-3 -translate-y-4">T</span>
+        <span class="zine-letter -rotate-6 translate-y-1">F</span>
+        <span class="zine-letter rotate-6 translate-y-3">O</span>
+        <span class="zine-letter -rotate-3 -translate-y-1">L</span>
+        <span class="zine-letter rotate-6 translate-y-2">I</span>
+        <span class="zine-letter -rotate-6 translate-y-4">O</span>
+      </h1>
+
+      <!-- 3-Column Hero Composition: Left Name | Center Illustrated Portrait | Right 4-Line Services -->
+      <div class="grid grid-cols-1 md:grid-cols-12 items-end gap-6 mt-2 sm:-mt-8 relative z-20">
+        <!-- Left Label: MUHAMMED SALMAN -->
+        <div class="md:col-span-4 text-center md:text-left pb-2 md:pb-12 order-2 md:order-1">
+          <p class="font-display font-extrabold text-xl sm:text-2xl uppercase tracking-tight text-ink">
+            MUHAMMED SALMAN
+          </p>
+          <p class="text-xs sm:text-sm font-semibold text-ink/70 mt-1">
+            Creative Builder &amp; Educator
+          </p>
+        </div>
+
+        <!-- Center Graphic: Custom Flat-Editorial Vector Illustration of Muhammed Salman -->
+        <div class="md:col-span-4 flex justify-center order-1 md:order-2 -mb-6 sm:-mb-8">
+          <div class="relative w-60 sm:w-72 md:w-80">
+            <!-- Soft Lilac Halo Behind Character -->
+            <div class="absolute inset-x-6 bottom-6 top-10 rounded-full bg-lilac/25 blur-2xl -z-10"></div>
+
+            <!-- Stylish Illustrated Character SVG (Bearded Young Creative in Blazer & Lanyard) -->
+            <svg viewBox="0 0 320 340" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-[0_10px_18px_rgba(17,17,17,0.16)]" role="img" aria-label="Illustrated portrait of Muhammed Salman">
+              <!-- Back Collar / Shoulders / Blazer -->
+              <path d="M52 340C56 266 94 234 160 234C226 234 264 266 268 340H52Z" fill="#182235" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+              <!-- Blazer Lapels -->
+              <path d="M122 238L160 302L198 238" fill="#F6F6F1" stroke="#111111" stroke-width="4.5" stroke-linejoin="round"/>
+              <path d="M122 238L102 256L134 282L122 292L160 338" fill="#24334F" stroke="#111111" stroke-width="4.5" stroke-linejoin="round"/>
+              <path d="M198 238L218 256L186 282L198 292L160 338" fill="#24334F" stroke="#111111" stroke-width="4.5" stroke-linejoin="round"/>
+              <!-- Crisp Inner Shirt Collar -->
+              <path d="M134 232L160 256L186 232" fill="#FFFFFF" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+
+              <!-- Lanyard Strap (Lime Green Zine Accent) -->
+              <path d="M126 238L152 318H168L194 238" stroke="#C4E538" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M126 238L152 318H168L194 238" stroke="#111111" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Lanyard Metal Clip & Mini Badge -->
+              <rect x="152" y="314" width="16" height="10" rx="3" fill="#9B7BFF" stroke="#111111" stroke-width="3"/>
+              <rect x="145" y="324" width="30" height="16" rx="4" fill="#F6F6F1" stroke="#111111" stroke-width="3"/>
+
+              <!-- Neck -->
+              <rect x="140" y="198" width="40" height="40" rx="14" fill="#D99B72" stroke="#111111" stroke-width="4.5"/>
+              <!-- Neck Shadow -->
+              <path d="M142 212C152 222 168 222 178 212" stroke="#B6764E" stroke-width="6" stroke-linecap="round"/>
+
+              <!-- Ears -->
+              <circle cx="104" cy="146" r="13" fill="#D99B72" stroke="#111111" stroke-width="4.5"/>
+              <circle cx="216" cy="146" r="13" fill="#D99B72" stroke="#111111" stroke-width="4.5"/>
+
+              <!-- Head Shape -->
+              <rect x="108" y="84" width="104" height="126" rx="50" fill="#E3A77F" stroke="#111111" stroke-width="4.5"/>
+
+              <!-- Styled Hair (Modern Voluminous Dark Hair) -->
+              <path d="M104 136C98 102 114 68 156 64C198 60 226 86 218 134C214 118 204 106 188 102C174 98 156 106 138 102C122 98 112 116 104 136Z" fill="#18181B" stroke="#111111" stroke-width="4.5" stroke-linejoin="round"/>
+              <!-- Hair Highlight Swoop -->
+              <path d="M132 82C150 74 176 74 192 84" stroke="#3F3F46" stroke-width="4" stroke-linecap="round"/>
+
+              <!-- Well-Groomed Beard & Mustache -->
+              <path d="M109 156C110 192 132 212 160 212C188 212 210 192 211 156C205 166 196 174 184 176C174 178 168 172 160 172C152 172 146 178 136 176C124 174 115 166 109 156Z" fill="#18181B" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+
+              <!-- Eyebrows -->
+              <path d="M128 128C135 123 144 123 150 127" stroke="#111111" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M170 127C176 123 185 123 192 128" stroke="#111111" stroke-width="4.5" stroke-linecap="round"/>
+
+              <!-- Eyes -->
+              <circle cx="140" cy="142" r="5.5" fill="#111111"/>
+              <circle cx="142" cy="140" r="1.8" fill="#FFFFFF"/>
+              <circle cx="180" cy="142" r="5.5" fill="#111111"/>
+              <circle cx="182" cy="140" r="1.8" fill="#FFFFFF"/>
+
+              <!-- Nose -->
+              <path d="M160 140V156C160 159 156 161 153 160" stroke="#111111" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- Confident Warm Smile -->
+              <path d="M146 180C153 189 167 189 174 180" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+
+              <!-- Small Floating Creative Sparkles -->
+              <path d="M62 110L66 120L76 124L66 128L62 138L58 128L48 124L58 120L62 110Z" fill="#9B7BFF" stroke="#111111" stroke-width="2.5" stroke-linejoin="round"/>
+              <circle cx="260" cy="126" r="7" fill="#C4E538" stroke="#111111" stroke-width="3"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Right Label: Clean 4-Line Service List -->
+        <div class="md:col-span-4 text-center md:text-right pb-6 md:pb-12 order-3">
+          <ul class="font-bold text-base sm:text-lg leading-snug space-y-1 text-ink">
+            <li>Web Design</li>
+            <li>Data &amp; Trackers</li>
+            <li>Online Tutoring</li>
+            <li>Cybersecurity Learner</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== TORN PAPER TOP EDGE (TRANSITION TO LIME GREEN) ==================== -->
+  <div class="w-full overflow-hidden leading-none -mb-1 relative z-30" aria-hidden="true">
+    <svg viewBox="0 0 1440 54" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-8 sm:h-12" preserveAspectRatio="none">
+      <path d="M0 32L38 18L76 34L118 14L162 28L210 10L254 30L302 16L348 34L396 12L444 26L492 14L542 32L592 10L640 28L688 16L738 34L786 12L836 28L884 14L934 30L982 12L1032 28L1080 16L1130 34L1180 14L1230 28L1280 12L1332 30L1384 16L1440 28V54H0V32Z" fill="#C4E538"/>
+    </svg>
+  </div>
+
+  <!-- ==================== SECTION 2: "HELLO!" BIO + LANYARD ID CARD + 3 COLUMNS (LIME GREEN) ==================== -->
+  <section id="about" class="relative bg-limezine py-12 sm:py-16 overflow-hidden">
+    <!-- Decorative Lilac Asterisks -->
+    <svg class="float-asterisk absolute top-6 right-4 sm:right-12 w-12 h-12 sm:w-16 sm:h-16 text-lilac pointer-events-none" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+      <path d="M42 5h16v30l21-21 11 11-21 21h26v16H69l21 21-11 11-21-21v22H42V73L21 94 10 83l21-21H5V46h26L10 25l11-11 21 21V5z"/>
+    </svg>
+    <svg class="float-asterisk-delay absolute bottom-6 left-4 sm:left-10 w-10 h-10 sm:w-14 sm:h-14 text-lilac pointer-events-none" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+      <path d="M42 5h16v30l21-21 11 11-21 21h26v16H69l21 21-11 11-21-21v22H42V73L21 94 10 83l21-21H5V46h26L10 25l11-11 21 21V5z"/>
+    </svg>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+
+        <!-- Left Graphic: Hanging Tilted Lanyard / ID Card SVG (Matches Reference Design) -->
+        <div class="lg:col-span-3 flex justify-center lg:justify-start">
+          <div class="relative w-44 sm:w-48 -mt-6 lg:-mt-12">
+            <svg viewBox="0 0 210 280" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-[6px_8px_0px_rgba(17,17,17,0.22)]" role="img" aria-label="Muhammed Salman hanging ID badge">
+              <!-- Lanyard Ribbon -->
+              <path d="M74 0L98 76H118L138 0" stroke="#F6F6F1" stroke-width="14" stroke-linecap="round"/>
+              <path d="M74 0L98 76H118L138 0" stroke="#111111" stroke-width="3"/>
+              <!-- Lilac Clip Holder -->
+              <rect x="86" y="68" width="44" height="22" rx="6" fill="#9B7BFF" stroke="#111111" stroke-width="3.5"/>
+              <rect x="98" y="75" width="20" height="6" rx="3" fill="#F6F6F1" stroke="#111111" stroke-width="2"/>
+
+              <!-- Tilted ID Card Body -->
+              <g transform="rotate(-6 105 175)">
+                <rect x="26" y="84" width="156" height="184" rx="18" fill="#182235" stroke="#111111" stroke-width="4.5"/>
+                <!-- Card Top Accent Strip -->
+                <path d="M26 102C26 92.0589 34.0589 84 44 84H164C173.941 84 182 92.0589 182 102V112H26V102Z" fill="#9B7BFF" stroke="#111111" stroke-width="4"/>
+                <!-- Mini Illustrated Avatar Inside Card -->
+                <circle cx="104" cy="160" r="34" fill="#F6F6F1" stroke="#111111" stroke-width="3.5"/>
+                <path d="M78 188C82 174 92 168 104 168C116 168 126 174 130 188" fill="#182235"/>
+                <circle cx="104" cy="152" r="16" fill="#E3A77F" stroke="#111111" stroke-width="3"/>
+                <path d="M88 150C88 136 96 132 104 132C112 132 120 136 120 150C116 144 110 142 104 142C98 142 92 144 88 150Z" fill="#18181B"/>
+                <path d="M92 158C94 166 99 169 104 169C109 169 114 166 116 158" fill="#18181B"/>
+                <!-- Card Name & Role -->
+                <text x="104" y="218" text-anchor="middle" fill="#F6F6F1" font-family="Syne, sans-serif" font-weight="800" font-size="13">M. SALMAN</text>
+                <text x="104" y="235" text-anchor="middle" fill="#C4E538" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="9.5" letter-spacing="1.2">REMOTE CREATOR</text>
+                <!-- Mini Barcode -->
+                <rect x="64" y="246" width="80" height="8" rx="2" fill="#F6F6F1" opacity="0.85"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Right Content: "Hello!" Intro + 3 Clean Columns -->
+        <div class="lg:col-span-9">
+          <!-- Lilac "Hello!" Heading + Short 2-Line Intro -->
+          <div>
+            <h2 class="font-display font-extrabold text-4xl sm:text-5xl text-lilac drop-shadow-[2px_2px_0px_#111111]">
+              Hello!
+            </h2>
+            <p class="mt-3 text-base sm:text-lg font-semibold text-ink leading-relaxed max-w-2xl">
+              Hi, my name is <span class="font-script text-3xl sm:text-4xl font-bold px-1">Muhammed Salman</span>. I build fast modern websites, organize business data with smart sheets, and teach school subjects online up to Plus Two.
+            </p>
+          </div>
+
+          <!-- 3 Clean Columns Matching Reference Layout -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 mt-8 pt-7 border-t-2 border-ink/15">
+
+            <!-- Column 1: Focus / What I Do -->
+            <div>
+              <h3 class="font-display font-extrabold text-xl text-lilac drop-shadow-[1.5px_1.5px_0px_#111111] mb-3">
+                What I Do
+              </h3>
+              <ul class="space-y-2 font-bold text-sm sm:text-base text-ink">
+                <li>• AI Web Design</li>
+                <li>• Smart Sheets &amp; Data</li>
+                <li>• Online Tutoring (Up to +2)</li>
+              </ul>
+            </div>
+
+            <!-- Column 2: Contact & 4 Clear Square Tools -->
+            <div class="space-y-6">
+              <div>
+                <h3 class="font-display font-extrabold text-xl text-lilac drop-shadow-[1.5px_1.5px_0px_#111111] mb-3">
+                  Contact
+                </h3>
+                <ul class="space-y-2.5 font-semibold text-sm text-ink">
+                  <li>
+                    <a href="mailto:ckmuhsalman@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20Muhammed%20Salman" class="inline-flex items-center gap-2 hover:underline font-bold">
+                      <span class="w-7 h-7 rounded-full bg-ink text-limezine flex items-center justify-center text-xs shrink-0">✉</span>
+                      <span class="break-all">ckmuhsalman@gmail.com</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://mail.google.com/mail/?view=cm&amp;to=ckmuhsalman@gmail.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 hover:underline font-bold">
+                      <span class="w-7 h-7 rounded-full bg-paper text-ink border border-ink flex items-center justify-center text-xs shrink-0">G</span>
+                      <span>Compose in Gmail ↗</span>
+                    </a>
+                  </li>
+                  <li class="inline-flex items-center gap-2 font-bold">
+                    <span class="w-7 h-7 rounded-full bg-ink text-limezine flex items-center justify-center text-xs shrink-0">🌍</span>
+                    <span>Remote • Worldwide</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Tools: ONLY 4 Super Clear Square Badges -->
+              <div>
+                <h3 class="font-display font-extrabold text-xl text-lilac drop-shadow-[1.5px_1.5px_0px_#111111] mb-3">
+                  Tools
+                </h3>
+                <div class="grid grid-cols-4 gap-2 max-w-[230px]">
+                  <div class="flex flex-col items-center text-center">
+                    <span class="w-11 h-11 rounded-xl bg-ink text-limezine border-2 border-ink font-display font-extrabold text-sm flex items-center justify-center shadow-zine-sm">AI</span>
+                    <span class="font-bold text-[10px] mt-1 leading-tight">AI Tools</span>
+                  </div>
+                  <div class="flex flex-col items-center text-center">
+                    <span class="w-11 h-11 rounded-xl bg-lilac text-ink border-2 border-ink font-display font-extrabold text-xs flex items-center justify-center shadow-zine-sm">WEB
